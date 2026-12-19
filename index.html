@@ -1830,26 +1830,38 @@
 
       if (item === 'all') {
         btn.addEventListener('click', () => {
+          if (btn.classList.contains('selected')) { return; }
           setItems(arts);
           document.getElementById('items-name').innerText = 'All art';
+          document.querySelectorAll('button').forEach(btn2 => btn2.classList.remove('selected'));
+          btn.classList.add('selected');
         });
       } else if (item === 'early') {
         btn.addEventListener('click', () => {
+          if (btn.classList.contains('selected')) { return; }
           setItems(arts.filter(art => art.includes(year.y2009) || art.includes(year.y2010) ||
           art.includes(year.y2011) || art.includes(year.y2012) || art.includes(year.y2013) ||
           art.includes(year.y2014) || art.includes(year.y2015)));
           document.getElementById('items-name').innerText = 'Art from 2015 and earlier';
+          document.querySelectorAll('button').forEach(btn2 => btn2.classList.remove('selected'));
+          btn.classList.add('selected');
         });
       } else if (item === 'older') {
         btn.addEventListener('click', () => {
+          if (btn.classList.contains('selected')) { return; }
           setItems(arts.filter(art => art.includes(year.y2016) || art.includes(year.y2017) ||
           art.includes(year.y2018) || art.includes(year.y2019) || art.includes(year.y2020)));
           document.getElementById('items-name').innerText = 'Art from 2016 through 2020';
+          document.querySelectorAll('button').forEach(btn2 => btn2.classList.remove('selected'));
+          btn.classList.add('selected');
         });
       } else {
         btn.addEventListener('click', () => {
+          if (btn.classList.contains('selected')) { return; }
           setItems(arts.filter(art => art.includes(year['y' + item])));
           document.getElementById('items-name').innerText = 'Art in ' + item;
+          document.querySelectorAll('button').forEach(btn2 => btn2.classList.remove('selected'));
+          btn.classList.add('selected');
         });
       }
 

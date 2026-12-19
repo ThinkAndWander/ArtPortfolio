@@ -31,6 +31,21 @@ button {
   min-height: 32px;
   margin: 0.5rem;
   padding: 0.3rem;
+  background-color: #6e4b4b;
+  color: white;
+}
+button:not(.selected):hover, button:not(.selected):focus {
+  background-color: #996868;
+  color: black;
+}
+button:not(.selected):active {
+  background-color: #291a1a;
+  color: white;
+}
+button.selected {
+  font-weight: bold;
+  background-color: #291a1a;
+  color: white;
 }
 
 nav {

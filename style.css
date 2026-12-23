@@ -16,7 +16,7 @@ body {
   margin: 0;
   width: 100%;
   color: white;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Arial", "Helvetica Neue", "Noto Serif", serif;
   background-color: #32110d;
 }
 
@@ -24,8 +24,14 @@ body.viewer-open {
   overflow: hidden;
 }
 
+a:focus,
+button:focus,
+input[type='checkbox']:focus {
+  outline: 2px inset aqua;
+}
+
 button {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   min-width: 32px;
   min-height: 32px;
   margin: 0.5rem;
@@ -46,6 +52,26 @@ button.selected {
   font-weight: bold;
   background-color: #291a1a;
   color: white;
+}
+
+input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+label:has(+ input[type="checkbox"]) {
+  font-size: 1.5rem;
+  margin-right: 0.4rem;
+}
+
+#works-sorting-chkbx-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Hide the nav while the image viewer is active. */
+nav:has(+ div #image-viewer:not([hidden])) {
+  display: none;
 }
 
 nav {
@@ -79,19 +105,26 @@ a:hover {
   color: orange;
 }
 
+.mediatypes {
+  font-size: 1rem;
+  color: orange;
+}
+
+.description {
+  font-size: 1rem;
+}
+
 .description, .welcome {
   margin: 0 auto;
   max-width: min(60%, 60rem);
   opacity: 0.8;
-  font-size: smaller;
 }
 
 #works-sorting-buttons {
   text-align: center;
 }
 
-.welcome,
-#works {
+.welcome, #works {
   max-width: 100%;
 }
 
@@ -105,10 +138,10 @@ a:hover {
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  margin-bottom: 3rem;
-  font-size: 1.4rem;
-  padding: 0 4rem;
   text-align: center;
+  margin-bottom: 3rem;
+  padding: 0 4rem;
+  font-size: 1.3rem;
 }
 
 .welcome-subsection a {
@@ -133,14 +166,11 @@ a:hover {
   width: 100%;
 }
 
-ul {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0.2rem;
-  list-style-type: none;
-  text-decoration: none;
-  padding-right: 1rem;
+body:not(.show-uncomfy) img.uncomfy,
+body:not(.show-uncomfy) img.uncomfy ~ div,
+body:not(.show-anthro) img.anthro,
+body:not(.show-anthro) img.anthro ~ div {
+  display: none;
 }
 
 a {
@@ -164,7 +194,7 @@ img, video {
   padding: 5.5rem 0rem 3rem 0rem;
   display: flex;
   justify-content: center;
-  font-size: x-large;
+  font-size: 1.5rem;
 }
 
 .about {
@@ -196,7 +226,9 @@ img, video {
   width: auto;
 }
 
-.grid-item > img:hover {
+.grid-item > img:hover,
+.grid-item > img:focus,
+.grid-item > img:active {
   outline: 0.2rem dashed wheat;
 }
 
@@ -208,6 +240,10 @@ img, video {
   display: none;
 }
 
+#scroll-top, .checkbox-div {
+  margin-right: 1rem;
+}
+
 .image-viewer {
   position: fixed;
   inset: 0;
@@ -216,29 +252,25 @@ img, video {
   align-items: center;
   justify-content: center;
   background: rgba(8, 0, 0, 0.95);
-  padding: 3rem 1rem 5rem;
-}
-
-.image-viewer img {
-  max-width: calc(100% - 5rem);
-  max-height: 100%;
-  object-fit: contain;
+  padding: 0;
 }
 
 #image-viewer-title {
   position: fixed;
-  bottom: 1.5rem;
   left: 50%;
+  bottom: 1.5rem;
   transform: translateX(-50%);
-  width: min(90vw, 44rem);
   text-align: center;
-  font-weight: 700;
+  font-weight: bold;
   font-size: 1rem;
+  text-shadow: 2px 2px 0px #000;
+  background-color: rgba(0, 0, 0, 0.5);
+  white-space: pre-line;
 }
 
 #image-viewer-close {
   position: fixed;
-  top: 1rem;
+  top: 0.4rem;
   right: 1rem;
   width: 2.5rem;
   height: 2.5rem;
@@ -248,10 +280,6 @@ img, video {
   cursor: pointer;
   font-size: 2rem;
   line-height: 1;
-}
-
-#image-viewer-close:hover {
-  background: rgba(255, 255, 255, 0.25);
 }
 
 .image-viewer-nav {
@@ -267,14 +295,10 @@ img, video {
   line-height: 1;
 }
 
+#image-viewer-close:hover,
 .image-viewer-nav:hover {
   background: rgba(255, 255, 255, 0.25);
 }
 
-.image-viewer-previous {
-  left: 1rem;
-}
-
-.image-viewer-next {
-  right: 1rem;
-}
+.image-viewer-previous { left: 1rem; }
+.image-viewer-next { right: 1rem; }

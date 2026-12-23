@@ -208,7 +208,6 @@ img, video {
 .grid-container {
   justify-items: center;
   grid-gap: 1rem;
-  padding-right: 1rem;
 }
 
 .grid-item {
@@ -256,15 +255,19 @@ img, video {
 }
 
 #image-viewer-title {
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  transform: translateX(-50%);
-  text-align: center;
   font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+#image-viewer-description {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#image-viewer-title-div {
+  position: fixed;
+  bottom: 1.5rem;
+  text-align: center;
   font-size: 1rem;
   text-shadow: 2px 2px 0px #000;
-  background-color: rgba(0, 0, 0, 0.5);
   white-space: pre-line;
 }
 
@@ -272,14 +275,11 @@ img, video {
   position: fixed;
   top: 0.4rem;
   right: 1rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
   color: white;
-  background: rgba(255, 255, 255, 0.12);
+  background: black;
   cursor: pointer;
-  font-size: 2rem;
-  line-height: 1;
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
 .image-viewer-nav {
@@ -289,14 +289,18 @@ img, video {
   width: 2.5rem;
   height: 4rem;
   color: white;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.5);
   cursor: pointer;
   font-size: 3rem;
   line-height: 1;
 }
 
 #image-viewer-close:hover,
-.image-viewer-nav:hover {
+.image-viewer-nav:hover,
+#image-viewer-close:active,
+.image-viewer-nav:active,
+#image-viewer-close:focus,
+.image-viewer-nav:focus {
   background: rgba(255, 255, 255, 0.25);
 }
 

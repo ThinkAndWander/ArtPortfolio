@@ -26,7 +26,8 @@ body.viewer-open {
 
 a:focus,
 button:focus,
-input[type='checkbox']:focus {
+input[type='checkbox']:focus,
+summary:focus {
   outline: 2px inset aqua;
 }
 
@@ -127,6 +128,9 @@ a:hover {
 .welcome, #works {
   max-width: 100%;
 }
+#works {
+  margin-bottom: 10rem;
+}
 
 .welcome {
   padding-top: 5.5rem;
@@ -174,7 +178,6 @@ body:not(.show-anthro) img.anthro ~ div {
 }
 
 a {
-  text-decoration: none;
   cursor: pointer;
   margin: 0.2rem;
   color: white;
@@ -190,14 +193,15 @@ img, video {
   width: 100%;
 }
 
-#works-section h3 {
+#works-section h2:not(.entry-title),
+#works-section h3:not(.entry-title) {
   padding: 5.5rem 0rem 3rem 0rem;
   display: flex;
   justify-content: center;
   font-size: 1.5rem;
 }
 
-.about {
+.bodytext {
   color: white;
   font-size: 1rem;
   margin: 0 auto;
@@ -306,3 +310,34 @@ img, video {
 
 .image-viewer-previous { left: 1rem; }
 .image-viewer-next { right: 1rem; }
+
+/* The poetry page */
+
+.entry-title {
+  display: inline;
+}
+
+details[name="detail-entry"],
+details[name="detail-entry-wrap"] {
+  margin-bottom: 3rem;
+  font-size: 1.2rem;
+}
+details[name="detail-entry"] {
+  white-space: pre;
+}
+details[name="detail-entry-wrap"] {
+  white-space: break-spaces;
+}
+details[name="detail-entry"] summary {
+  white-space: normal;
+}
+details[name="detail-entry"] span,
+details[name="detail-entry-wrap"] span {
+  font-size: 1rem;
+  color: orange;
+  margin-left: 2rem;
+}
+
+summary {
+  background-color: black;
+}

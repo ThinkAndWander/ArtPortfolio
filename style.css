@@ -7,6 +7,10 @@
   box-sizing: border-box;
 }
 
+hr {
+  border: 1px solid white;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 3.5rem;
@@ -27,7 +31,8 @@ body.viewer-open {
 a:focus,
 button:focus,
 input[type='checkbox']:focus,
-summary:focus {
+summary:focus,
+audio:focus {
   outline: 2px inset aqua;
 }
 
@@ -201,6 +206,14 @@ img, video {
   font-size: 1.5rem;
 }
 
+#works-section:not(.show-poetry) .poetry,
+#works-section:not(.show-stories) .stories,
+#works-section:not(.show-nonfiction) .nonfiction,
+#works-section:not(.show-music) .music,
+#works-section:not(.show-silly) .silly {
+  display: none;
+}
+
 .bodytext {
   color: white;
   font-size: 1rem;
@@ -311,7 +324,7 @@ img, video {
 .image-viewer-previous { left: 1rem; }
 .image-viewer-next { right: 1rem; }
 
-/* The poetry page */
+/* The writing page */
 
 .entry-title {
   display: inline;
@@ -331,13 +344,44 @@ details[name="detail-entry-wrap"] {
 details[name="detail-entry"] summary {
   white-space: normal;
 }
-details[name="detail-entry"] span,
-details[name="detail-entry-wrap"] span {
+
+details[name="detail-entry"] div,
+details[name="detail-entry-wrap"] div,
+a:has(.entry-title) div {
   font-size: 1rem;
   color: orange;
-  margin-left: 2rem;
+}
+
+a:has(.entry-title) {
+  display: block;
+  text-decoration: none;
+  background-color: black;
+  margin-bottom: 2rem;
 }
 
 summary {
   background-color: black;
+}
+
+/* The music page */
+
+.block {
+  display: block;
+}
+.bold {
+  font-weight: bold;
+}
+.big {
+  font-size: 1.2rem;
+}
+.marginleft {
+  margin-left: 0.4rem;
+}
+.marginbottom {
+  margin-bottom: 4rem;
+}
+.centerboth {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }

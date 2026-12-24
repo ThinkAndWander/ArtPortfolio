@@ -40,12 +40,8 @@
     </div>
     <footer>Music © Eve L</footer>
     <script defer>
-      const contentType = {
-        music: 'music',
-        silly: 'silly'
-      }
-
       const meta = {
+        sfx: 'sfx',
         loop: 'loop'
       }
 
@@ -104,14 +100,18 @@
       ].reverse(); // most recent first.
 
       // format: [ name, source ]
-      const silly = [
-        ["How to read: for Neophytes", "media/How to read.mp3"]
+      const misc = [
+        ["Synthesized (LOUD!)", "media/2016-00-00 Audacious project sample output.mp3", '2016'],
+        ["Ambient defeat", "media/2022-00-00 Ambient defeat.mp3", meta.sfx, '2022'],
+        ["Bongo practice", "media/2022-00-00 Bongos.mp3", '2022'],
+        ["How to read: for Neophytes", "media/2026-12-05 How to read.mp3", '2026'],
       ].reverse(); // most recent first.
 
       let globalUniqueCounter = 0;
-      const sortBy = ['music', 'silly']
+      const sortBy = ['music', 'misc']
       const sortButtonGroup = document.getElementById('works-sorting-buttons');
       const works = document.getElementById('works');
+      const worksSection = document.getElementById('works-section');
       const header = document.querySelector('.works-section-content h2');
       const buttonsList = [];
 
@@ -123,18 +123,18 @@
         if (item === 'music') {
           btn.addEventListener('click', () => {
             if (btn.classList.contains('selected')) { return; }
-            works.classList.add('show-music');
-            works.classList.remove('show-silly');
+            worksSection.classList.add('show-music');
+            worksSection.classList.remove('show-misc');
             header.textContent = 'Music 💜';
             document.querySelectorAll('button').forEach(btn2 => btn2.classList.remove('selected'));
             btn.classList.add('selected');
           });
-        } else if (item === 'silly') {
+        } else if (item === 'misc') {
           btn.addEventListener('click', () => {
             if (btn.classList.contains('selected')) { return; }
-            works.classList.remove('show-music');
-            works.classList.add('show-silly');
-            header.textContent = 'Silly sounds 🤎';
+            worksSection.classList.remove('show-music');
+            worksSection.classList.add('show-misc');
+            header.textContent = 'Miscellaneous 🤎';
             document.querySelectorAll('button').forEach(btn2 => btn2.classList.remove('selected'));
             btn.classList.add('selected');
           });
@@ -150,11 +150,12 @@
       sortButtonGroup.append(...buttonsList);
 
       // Construct entries
-      [music, silly].forEach(collection => collection.forEach(entry => {
-        const category = (collection === music) ? 'music' : 'silly';
+      [music, misc].forEach(collection => collection.forEach(entry => {
+        const category = (collection === music) ? 'music' : 'misc';
         const counter = globalUniqueCounter++;
+        const entryContainer = document.createElement('div');
+        entryContainer.className = 'centerboth ' + category;
         const audioLabelContainer = document.createElement('div');
-        audioLabelContainer.className = `centerboth ${category}`;
         const audioLabel = document.createElement('label');
         audioLabel.htmlFor = 'audio-' + counter;
         audioLabel.textContent = entry[0];
@@ -171,7 +172,7 @@
         const audio = document.createElement('audio');
         audio.id = 'audio-' + counter;
         audio.controls = true;
-        audio.className = `block marginbottom centerboth ${category}`;
+        audio.className = `block marginbottom`;
         if (entry.includes(meta.loop)) audio.loop = true;
 
         const audiosrc = document.createElement('source');
@@ -179,7 +180,8 @@
         audiosrc.type = 'audio/mpeg';
         audiosrc.setAttribute('preload', 'none');
         audio.appendChild(audiosrc);
-        works.append(audioLabelContainer, audio);
+        entryContainer.append(audioLabelContainer, audio);
+        works.appendChild(entryContainer);
       }));
     </script>
   </body>

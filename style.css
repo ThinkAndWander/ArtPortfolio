@@ -210,7 +210,7 @@ img, video {
 #works-section:not(.show-stories) .stories,
 #works-section:not(.show-nonfiction) .nonfiction,
 #works-section:not(.show-music) .music,
-#works-section:not(.show-silly) .silly {
+#works-section:not(.show-misc) .misc {
   display: none;
 }
 
@@ -383,5 +383,6 @@ summary {
 .centerboth {
   margin-left: auto;
   margin-right: auto;
-  text-align: center;
+  text-align: left;
+  width: fit-content;
 }

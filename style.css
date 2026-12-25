@@ -365,22 +365,24 @@ summary {
 
 /* The music page */
 
-.block {
-  display: block;
+.twoColumnCollapsing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 5rem;
+  place-content: center;
 }
-.bold {
+.audioLabel {
+  font-size: 1.2rem;
   font-weight: bold;
 }
-.big {
-  font-size: 1.2rem;
-}
-.marginleft {
+.audioLabelType {
   margin-left: 0.4rem;
 }
-.marginbottom {
+.audioElement {
+  display: block;
   margin-bottom: 4rem;
 }
-.centerboth {
+.audioEntry {
   margin-left: auto;
   margin-right: auto;
   text-align: left;
